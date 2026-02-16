@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkiShop - Магазин горнолыжного снаряжения</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f9fafb;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #111827;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon-inner {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .delivery-info {
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .icon-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 0.25rem;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            color: #111827;
+        }
+
+        .icon-btn span {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1f2937;
+        }
+
+        .nav-content {
+            display: flex;
+            gap: 0.25rem;
+            height: 48px;
+            align-items: center;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+            white-space: nowrap;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .nav-btn.active {
+            background: #111827;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: #374151;
+        }
+
+        /* Icons SVG */
+        .icon {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: #d1d5db;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .hero-btn-primary {
+            background: white;
+            color: #111827;
+        }
+
+        .hero-btn-primary:hover {
+            background: #f9fafb;
+            transform: translateY(-2px);
+        }
+
+        .hero-btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .hero-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-image {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .hero-product {
+            width: 150px;
+            height: 300px;
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            transform: rotate(-5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-product:nth-child(2) {
+            transform: rotate(5deg);
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+        }
+
+        /* Categories Section */
+        .categories {
+            margin-bottom: 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 200px;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-placeholder {
+            width: 60%;
+            height: 70%;
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transform: rotate(-10deg);
+        }
+
+        .category-info {
+            padding: 1.5rem;
+        }
+
+        .category-title {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+
+        .category-description {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Featured Products */
+        .featured-products {
+            margin-bottom: 4rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ef4444;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .product-badge.new {
+            background: #10b981;
+        }
+
+        .placeholder-image {
+            width: 60%;
+            height: 80%;
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-brand {
+            color: #6b7280;
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .product-specs {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: #111827;
+            font-size: 1.25rem;
+        }
+
+        .add-to-cart-btn {
+            padding: 0.5rem 1rem;
+            background: #111827;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #374151;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 4rem;
+            border-radius: 0.5rem;
+        }
+
+        .promo-content {
+            text-align: center;
+        }
+
+        .promo-content h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .promo-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-section h3 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 1rem;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            background: #111827;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon svg {
+            stroke: white;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-description {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 640px) {
+            .delivery-info {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <div class="logo-icon-inner"></div>
+                    </div>
+                    <span class="logo-text">SkiShop</span>
+                </a>
+
+                <div class="delivery-info">
+                    Доставка спортивного снаряжения 24/7
+                </div>
+
+                <div class="header-icons">
+                    <button class="icon-btn">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <span>Поиск</span>
+                    </button>
+                    <button class="icon-btn">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span>Войти</span>
+                    </button>
+                    <a href="#" class="icon-btn">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span>Избранное</span>
+                    </a>
+                    <a href="cart.html" class="icon-btn">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span>Корзина</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="nav-btn active">Каталог</a>
+                <a href="#" class="nav-btn">сноуборды</a>
+                <a href="#" class="nav-btn">лыжи</a>
+                <a href="#" class="nav-btn">скидки</a>
+                <a href="#" class="nav-btn">новинки</a>
+                <a href="accessories.html" class="nav-btn">аксессуары</a>
+                <a href="ski-suits.html" class="nav-btn">горнолыжные костюмы</a>
+                <a href="footwear.html" class="nav-btn">обувь</a>
+                <a href="helmets.html" class="nav-btn">шлемы</a>
+                <a href="gloves.html" class="nav-btn">перчатки</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Всё для зимнего спорта</h1>
+                    <p>Сноуборды, лыжи и снаряжение от ведущих мировых брендов</p>
+                    <div class="hero-buttons">
+                        <a href="#categories" class="hero-btn hero-btn-primary">Смотреть каталог</a>
+                        <a href="#featured" class="hero-btn hero-btn-secondary">Новинки сезона</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-product">SKI</div>
+                    <div class="hero-product">SNOW</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <div class="container">
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Доставка по всей России</h3>
+                <p class="feature-description">Бесплатная доставка при заказе от 10 000 ₽</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Гарантия качества</h3>
+                <p class="feature-description">Официальная гарантия на все товары</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Экспертная поддержка</h3>
+                <p class="feature-description">Профессиональная консультация по выбору</p>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <section class="categories" id="categories">
+            <div class="section-header">
+                <h2>Категории товаров</h2>
+                <p>Выберите категорию для просмотра всех товаров</p>
+            </div>
+            <div class="categories-grid">
+                <a href="#" class="category-card">
+                    <div class="category-image">
+                        <div class="category-placeholder" style="background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);">SNOW</div>
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Сноуборды</h3>
+                        <p class="category-description">Burton, Capita, GNU и другие</p>
+                    </div>
+                </a>
+
+                <a href="#" class="category-card">
+                    <div class="category-image">
+                        <div class="category-placeholder" style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);">SKI</div>
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Лыжи</h3>
+                        <p class="category-description">Rossignol, Atomic, Salomon</p>
+                    </div>
+                </a>
+
+                <a href="helmets.html" class="category-card">
+                    <div class="category-image">
+                        <div class="category-placeholder" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">HELM</div>
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Шлемы</h3>
+                        <p class="category-description">Smith, Giro, POC</p>
+                    </div>
+                </a>
+
+                <a href="gloves.html" class="category-card">
+                    <div class="category-image">
+                        <div class="category-placeholder" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">GLOVE</div>
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Перчатки</h3>
+                        <p class="category-description">Burton, Dakine, Hestra</p>
+                    </div>
+                </a>
+
+                <a href="footwear.html" class="category-card">
+                    <div class="category-image">
+                        <div class="category-placeholder" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">BOOT</div>
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Обувь</h3>
+                        <p class="category-description">Burton, Salomon, K2</p>
+                    </div>
+                </a>
+
+                <a href="ski-suits.html" class="category-card">
+                    <div class="category-image">
+                        <div class="category-placeholder" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">SUIT</div>
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Горнолыжные костюмы</h3>
+                        <p class="category-description">The North Face, Burton</p>
+                    </div>
+                </a>
+
+                <a href="accessories.html" class="category-card">
+                    <div class="category-image">
+                        <div class="category-placeholder" style="background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);">ACC</div>
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Аксессуары</h3>
+                        <p class="category-description">Маски, крепления, воск</p>
+                    </div>
+                </a>
+
+                <a href="#" class="category-card">
+                    <div class="category-image">
+                        <div class="category-placeholder" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);">NEW</div>
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Новинки</h3>
+                        <p class="category-description">Сезон 2026</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products" id="featured">
+            <div class="section-header">
+                <h2>Популярные товары</h2>
+                <p>Самые востребованные товары этого сезона</p>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge new">Новинка</div>
+                        <div class="placeholder-image">BURTON</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Burton</div>
+                        <div class="product-name">Custom</div>
+                        <div class="product-specs">Burton • Intermediate • All Mountain</div>
+                        <div class="product-footer">
+                            <div class="product-price">$520</div>
+                            <button class="add-to-cart-btn">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">SALE</div>
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);">GNU</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">GNU</div>
+                        <div class="product-name">Riders Choice</div>
+                        <div class="product-specs">GNU • Advanced • Freestyle</div>
+                        <div class="product-footer">
+                            <div class="product-price">$610</div>
+                            <button class="add-to-cart-btn">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">SMITH</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Smith</div>
+                        <div class="product-name">Vantage MIPS</div>
+                        <div class="product-specs">MIPS • Aerocore • Регулировка</div>
+                        <div class="product-footer">
+                            <div class="product-price">19 990 ₽</div>
+                            <button class="add-to-cart-btn">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge new">Новинка</div>
+                        <div class="placeholder-image" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">CAPITA</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">Capita</div>
+                        <div class="product-name">Defenders of Awesome</div>
+                        <div class="product-specs">Capita • Advanced • Freestyle</div>
+                        <div class="product-footer">
+                            <div class="product-price">$640</div>
+                            <button class="add-to-cart-btn">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promo Banner -->
+        <section class="promo-banner">
+            <div class="promo-content">
+                <h2>Зимняя распродажа</h2>
+                <p>Скидки до 30% на выбранные модели</p>
+                <a href="#" class="hero-btn hero-btn-primary">Смотреть скидки</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О магазине</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Доставка</a></li>
+                        <li><a href="#">Оплата</a></li>
+                        <li><a href="#">Возврат</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Покупателям</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Как выбрать сноуборд</a></li>
+                        <li><a href="#">Таблица размеров</a></li>
+                        <li><a href="#">Гарантия</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Каталог</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Сноуборды</a></li>
+                        <li><a href="#">Лыжи</a></li>
+                        <li><a href="#">Шлемы</a></li>
+                        <li><a href="#">Аксессуары</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+78001234567">8 (800) 123-45-67</a></li>
+                        <li><a href="mailto:info@skishop.ru">info@skishop.ru</a></li>
+                        <li>Москва, ул. Зимняя, д. 1</li>
+                        <li>Пн-Вс: 10:00 - 22:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 SkiShop. Все права защищены.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
